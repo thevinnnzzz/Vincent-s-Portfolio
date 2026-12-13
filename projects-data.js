@@ -492,6 +492,69 @@ const projectsData = {
             github: null,
             docs: null
         }
+    },
+    'safe-exam': {
+        id: 'safe-exam',
+        name: 'Safe Exam',
+        category: 'Online Examination System',
+        tagline: 'Secure Proctored Online Examination Platform',
+        image: 'images/Projects/Safe_Exam/Login-form.png',
+        shortDescription: 'A secure, responsive online examination system with live monitoring, anti-cheating telemetry, auto-grading, and detailed analytics.',
+        detailedDescription: 'Safe Exam is a production-ready online examination system built for proctored exams with around 50 concurrent students. It has separate student and teacher portals with role-based access, a custom authentication flow using bcrypt password hashing and signed JWTs, and a full exam engine with scheduled availability, question and choice randomization, countdown timers, and auto-submit on time-out. Every answer is saved immediately, so progress and remaining time are never lost on refresh.<br><br>Anti-cheating monitoring detects tab switches, window blur, fullscreen exits, copy, paste, cut, right-click, text selection, DevTools shortcuts, and idle time. Each event is timestamped, stored server-side with risk points, and rolled into a risk score (low, medium, high). The system never auto-fails a student; teachers get a live monitor, dashboards, and results with full answer review and CSV export. Security is enforced with Row Level Security, server-side grading, and answer keys that are never exposed to the client.',
+        features: [
+            {
+                icon: 'fas fa-shield-alt',
+                title: 'Anti-Cheating Monitoring',
+                description: 'Detects tab switches, fullscreen exits, copy/paste, DevTools shortcuts, and idle time with a server-side risk score'
+            },
+            {
+                icon: 'fas fa-lock',
+                title: 'Secure Authentication',
+                description: 'Custom login with bcrypt hashed passwords and signed JWTs, plus student and teacher role-based access'
+            },
+            {
+                icon: 'fas fa-stopwatch',
+                title: 'Exam Engine',
+                description: 'Scheduled availability, countdown timer, question randomization, flag for review, and auto-submit on time-out'
+            },
+            {
+                icon: 'fas fa-save',
+                title: 'Auto-Save Answers',
+                description: 'Every answer saves immediately with progress and remaining time snapshotted, so nothing is lost on refresh'
+            },
+            {
+                icon: 'fas fa-desktop',
+                title: 'Teacher Dashboard',
+                description: 'Live monitor per student, submission timeline, difficulty and risk charts, and a real-time events feed'
+            },
+            {
+                icon: 'fas fa-chart-bar',
+                title: 'Results & Analytics',
+                description: 'Scores, time used, risk breakdown, incident timeline, full answer review, and CSV export'
+            }
+        ],
+        techStack: [
+            { name: 'React 19', icon: 'fab fa-react', color: 'text-blue-400' },
+            { name: 'TypeScript', icon: 'fas fa-code', color: 'text-blue-600' },
+            { name: 'Vite', icon: 'fas fa-bolt', color: 'text-purple-500' },
+            { name: 'Tailwind CSS', icon: 'fas fa-palette', color: 'text-blue-500' },
+            { name: 'shadcn-ui', icon: 'fas fa-layer-group', color: 'text-gray-700' },
+            { name: 'Supabase', icon: 'fas fa-database', color: 'text-green-600' },
+            { name: 'PostgreSQL', icon: 'fas fa-table', color: 'text-blue-700' },
+            { name: 'Chart.js', icon: 'fas fa-chart-pie', color: 'text-purple-500' },
+            { name: 'React Hook Form', icon: 'fas fa-wpforms', color: 'text-indigo-500' },
+            { name: 'Zod', icon: 'fas fa-check-circle', color: 'text-green-500' },
+            { name: 'Netlify', icon: 'fas fa-cloud', color: 'text-teal-500' }
+        ],
+        links: {
+            live: 'https://exam-safe.netlify.app',
+            github: null,
+            docs: null
+        },
+        demoCredentials: {
+            email: 'teacher@example.com',
+            password: 'teacher123'
+        }
     }
 };
 
