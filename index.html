@@ -9,6 +9,15 @@
             document.documentElement.classList.add('dark');
         }
     })();
+
+    // Show the splash screen only once per browser session
+    (function () {
+        try {
+            if (sessionStorage.getItem('splash-shown') === '1') {
+                document.documentElement.classList.add('splash-skip');
+            }
+        } catch (e) { }
+    })();
 </script>
 
 <head>
@@ -53,6 +62,11 @@
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+        }
+
+        /* Already seen this session: never show the splash again */
+        html.splash-skip #splash-screen {
+            display: none !important;
         }
 
         /* Animated background grid */
@@ -499,6 +513,15 @@
         .card-hover:hover {
             transform: translateY(-10px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Keep the one site navigation bar steady between page loads */
+        @view-transition {
+            navigation: auto;
+        }
+
+        nav {
+            view-transition-name: site-nav;
         }
 
         .nav-link {
@@ -2478,10 +2501,6 @@
                     </div>
                 </div>
                 <div class="md:hidden flex items-center gap-2">
-                    <button id="theme-toggle-mobile-top"
-                        class="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <i class="fas fa-moon text-gray-700 dark:text-yellow-300"></i>
-                    </button>
                     <button id="mobile-menu-button"
                         class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <i class="fas fa-bars text-gray-700 dark:text-gray-200 text-lg"></i>
@@ -3734,9 +3753,22 @@
                 container.appendChild(p);
             }
 
+            // Splash already played in this session: remove it at once
+            if (document.documentElement.classList.contains('splash-skip')) {
+                const existing = document.getElementById('splash-screen');
+                if (existing) existing.remove();
+                return;
+            }
+
+            // Mark the splash as shown so page changes in this session skip it
+            try {
+                sessionStorage.setItem('splash-shown', '1');
+            } catch (e) { }
+
             // Hide splash after load bar finishes (~3.5s total)
             function dismissSplash() {
                 const splash = document.getElementById('splash-screen');
+                if (!splash) return;
                 splash.classList.add('splash-hidden');
                 // Allow scroll and interaction on main page
                 document.body.style.overflow = '';

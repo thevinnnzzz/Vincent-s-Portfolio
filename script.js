@@ -69,6 +69,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 const sections = document.querySelectorAll('section');
 const navLinks = document.querySelectorAll('.nav-link');
 const navbar = document.querySelector('nav');
+// Only the home page has scrollable sections; other pages keep their own active link
+const isHomePage = !!document.getElementById('home');
 
 window.addEventListener('scroll', () => {
     let current = '';
@@ -82,12 +84,14 @@ window.addEventListener('scroll', () => {
         }
     });
 
-    navLinks.forEach(link => {
-        link.classList.remove('active-nav');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active-nav');
-        }
-    });
+    if (isHomePage) {
+        navLinks.forEach(link => {
+            link.classList.remove('active-nav');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active-nav');
+            }
+        });
+    }
 
     // Navbar scroll effect
     if (navbar) {
